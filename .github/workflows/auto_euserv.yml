@@ -25,6 +25,13 @@ jobs:
         python -m pip install --upgrade pip certifi requests
         pip install beautifulsoup4 pillow ddddocr==1.6.1
 
+    - name: Configure Let's Encrypt YR2 certificate chain
+      run: |
+        curl --fail --silent --show-error --location https://letsencrypt.org/certs/gen-y/int-yr2.pem --output "$RUNNER_TEMP/letsencrypt-yr2.pem"
+        curl --fail --silent --show-error --location https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem --output "$RUNNER_TEMP/letsencrypt-root-yr.pem"
+        cat "$(python -m certifi)" "$RUNNER_TEMP/letsencrypt-yr2.pem" "$RUNNER_TEMP/letsencrypt-root-yr.pem" > "$RUNNER_TEMP/requests-ca-bundle.pem"
+        echo "REQUESTS_CA_BUNDLE=$RUNNER_TEMP/requests-ca-bundle.pem" >> "$GITHUB_ENV"
+
     - name: Run script
       env:
         EUSERV_USERNAME: ${{ secrets.EUSERV_USERNAME }}
