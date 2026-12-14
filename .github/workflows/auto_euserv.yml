@@ -20,7 +20,10 @@ jobs:
 
     - name: Install dependencies
       run: |
-        pip install requests beautifulsoup4 pillow ddddocr==1.6.1
+        sudo apt-get update
+        sudo apt-get install --reinstall -y ca-certificates
+        python -m pip install --upgrade pip certifi requests
+        pip install beautifulsoup4 pillow ddddocr==1.6.1
 
     - name: Run script
       env:
